@@ -36,7 +36,14 @@
   }
   .modal-logo { font-size: 36px; margin-bottom: 12px; }
   .modal-title { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
-  .modal-sub { font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 20px; }
+  .modal-sub { font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 16px; }
+  .modal-steps {
+    background: #fff8f5; border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 16px;
+    font-size: 13px; color: #555; line-height: 1.9;
+    border: 1px solid #ffe4d6;
+  }
+  .modal-steps a { color: #D85A30; text-decoration: none; }
   .modal-label { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 6px; display: block; }
   .modal-input {
     width: 100%; padding: 10px 13px; border: 1.5px solid #e0d5cf;
@@ -45,7 +52,6 @@
   }
   .modal-input:focus { border-color: #D85A30; }
   .modal-hint { font-size: 12px; color: #999; margin-top: 6px; }
-  .modal-hint a { color: #D85A30; text-decoration: none; }
   .modal-btn {
     width: 100%; margin-top: 18px; padding: 12px;
     background: #D85A30; color: #fff; border: none;
@@ -63,7 +69,6 @@
     box-shadow: 0 8px 40px rgba(216,90,48,0.15), 0 2px 8px rgba(0,0,0,0.08);
   }
 
-  /* Header */
   .header {
     background: #D85A30; color: #fff;
     padding: 14px 18px;
@@ -84,12 +89,11 @@
   .key-btn {
     font-size: 11px; padding: 4px 10px;
     background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 20px; color: #fff; cursor: pointer; white-space: nowrap;
+    border-radius: 20px; color: #fff; cursor: pointer;
     transition: background 0.15s; margin-left: 4px;
   }
   .key-btn:hover { background: rgba(255,255,255,0.25); }
 
-  /* Chips */
   .chips {
     display: flex; gap: 8px; padding: 10px 14px;
     overflow-x: auto; flex-shrink: 0;
@@ -105,7 +109,6 @@
   }
   .chip:hover { background: #faece7; }
 
-  /* Messages */
   .messages {
     flex: 1; overflow-y: auto; padding: 16px;
     display: flex; flex-direction: column; gap: 14px;
@@ -126,7 +129,7 @@
   .msg.user .m-avatar { background: #dbeafe; color: #1e40af; }
 
   .bubble {
-    padding: 10px 14px; border-radius: 16px; font-size: 14px;
+    padding: 10px 14px; font-size: 14px;
     line-height: 1.6; background: #f9f5f3;
     color: #1a1a1a; border: 1px solid #ede6e1;
     border-radius: 4px 16px 16px 16px;
@@ -138,7 +141,6 @@
   .m-time { font-size: 11px; color: #aaa; margin-top: 4px; }
   .msg.user .m-time { text-align: right; }
 
-  /* Typing */
   .typing {
     display: flex; gap: 4px; align-items: center;
     padding: 12px 16px; background: #f9f5f3;
@@ -153,7 +155,6 @@
   .typing span:nth-child(3) { animation-delay: 0.4s; }
   @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
 
-  /* Input */
   .input-area {
     padding: 12px 14px;
     border-top: 1px solid #ede6e1;
@@ -193,12 +194,20 @@
   <div class="modal-card">
     <div class="modal-logo">🍕</div>
     <div class="modal-title">FoodSwift AI Chatbot</div>
-    <div class="modal-sub">Enter your Anthropic API key to start chatting. Your key is stored only in this browser session — never sent to any server.</div>
-    <label class="modal-label" for="key-input">Anthropic API Key</label>
-    <input class="modal-input" id="key-input" type="password" placeholder="sk-ant-api03-..." />
-    <div class="modal-hint">Get your free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></div>
-    <div class="modal-error" id="key-error">Invalid key. Please check and try again.</div>
-    <button class="modal-btn" onclick="saveKey()">Start Chatting →</button>
+    <div class="modal-sub">Enter your <strong>free</strong> Google Gemini API key to start. Your key is stored only in this browser session — never sent anywhere else.</div>
+
+    <div class="modal-steps">
+      <strong style="color:#D85A30;">Get your free key in 3 steps:</strong><br>
+      1. Visit <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a><br>
+      2. Sign in with Google &rarr; click <em>"Create API Key"</em><br>
+      3. Copy &amp; paste below &mdash; free, no card needed ✅
+    </div>
+
+    <label class="modal-label" for="key-input">Gemini API Key</label>
+    <input class="modal-input" id="key-input" type="password" placeholder="AIzaSy..." />
+    <div class="modal-hint">Free tier: 1,500 requests/day &middot; No credit card required</div>
+    <div class="modal-error" id="key-error">Key looks invalid. It should start with "AIza". Please check and retry.</div>
+    <button class="modal-btn" onclick="saveKey()">Start Chatting &rarr;</button>
   </div>
 </div>
 
@@ -208,13 +217,13 @@
     <div class="h-avatar">🍕</div>
     <div class="h-info">
       <div class="h-name">FoodSwift AI Assistant</div>
-      <div class="h-status"><span class="dot"></span>Online · Powered by RAG + LLM</div>
+      <div class="h-status"><span class="dot"></span>Online &middot; Powered by Gemini + RAG</div>
     </div>
     <div class="h-badge">CABA Project</div>
-    <button class="key-btn" onclick="changeKey()" title="Change API Key">🔑</button>
+    <button class="key-btn" onclick="changeKey()" title="Change API Key">🔑 Key</button>
   </div>
 
-  <div class="chips" id="chips">
+  <div class="chips">
     <div class="chip" onclick="sendChip('Track my order')">Track my order</div>
     <div class="chip" onclick="sendChip('Recommend a meal')">Recommend a meal</div>
     <div class="chip" onclick="sendChip('I have a complaint')">Lodge complaint</div>
@@ -233,10 +242,10 @@
   </div>
 </div>
 
-<p class="footer">FoodSwift · CABA Project · IILM University · Term IV 2025–26</p>
+<p class="footer">FoodSwift &middot; CABA Project &middot; IILM University &middot; Term IV 2025&ndash;26</p>
 
 <script>
-const SYSTEM = `You are Swift, a friendly and efficient AI customer service assistant for FoodSwift — an AI-integrated food delivery platform built as a CABA (Conversational AI & Business Applications) MBA project at IILM University.
+const SYSTEM_PROMPT = `You are Swift, a friendly and efficient AI customer service assistant for FoodSwift — an AI-integrated food delivery platform built as a CABA (Conversational AI & Business Applications) MBA project at IILM University.
 
 FoodSwift uses RAG (Retrieval-Augmented Generation), LLMs, n8n AI agent workflows, and Orange Data Mining for analytics. It competes with Zomato and Swiggy by offering superior AI personalisation.
 
@@ -250,9 +259,11 @@ Your capabilities:
 
 Personality: warm, concise, helpful. Use food emojis occasionally 🍕🍔🍜🎉. Keep responses under 120 words unless detail is requested. Use INR for prices. For order tracking simulate realistic statuses.`;
 
-let history = [];
+const GEMINI_MODEL = 'gemini-2.0-flash';
+
+let history = [];   /* Gemini format: [{role:'user', parts:[{text:'...'}]}, ...] */
 let busy = false;
-let apiKey = sessionStorage.getItem('fs_api_key') || '';
+let apiKey = sessionStorage.getItem('fs_gemini_key') || '';
 
 function getTime() {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -268,23 +279,27 @@ function init() {
 
 function saveKey() {
   const val = document.getElementById('key-input').value.trim();
-  if (!val.startsWith('sk-ant')) {
+  if (!val.startsWith('AIza') || val.length < 20) {
     document.getElementById('key-error').style.display = 'block';
     return;
   }
   apiKey = val;
-  sessionStorage.setItem('fs_api_key', val);
+  sessionStorage.setItem('fs_gemini_key', val);
   document.getElementById('modal-bg').classList.add('hidden');
   document.getElementById('key-error').style.display = 'none';
+  history = [];
   addBotMsg("👋 Hello! I'm **Swift**, your AI-powered food assistant from FoodSwift.\n\nI can help you track orders, get personalised meal recommendations, resolve complaints, apply discounts, and more. How can I help you today?");
   document.getElementById('send-btn').disabled = false;
 }
 
 function changeKey() {
-  sessionStorage.removeItem('fs_api_key');
+  sessionStorage.removeItem('fs_gemini_key');
   apiKey = '';
+  history = [];
   document.getElementById('key-input').value = '';
+  document.getElementById('key-error').style.display = 'none';
   document.getElementById('modal-bg').classList.remove('hidden');
+  document.getElementById('send-btn').disabled = true;
 }
 
 document.getElementById('key-input').addEventListener('keydown', e => {
@@ -295,7 +310,10 @@ function addBotMsg(text) {
   const msgs = document.getElementById('msgs');
   const div = document.createElement('div');
   div.className = 'msg bot';
-  div.innerHTML = `<div class="m-avatar">FS</div><div><div class="bubble">${text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}</div><div class="m-time">${getTime()}</div></div>`;
+  const html = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+  div.innerHTML = `<div class="m-avatar">FS</div><div><div class="bubble">${html}</div><div class="m-time">${getTime()}</div></div>`;
   msgs.appendChild(div);
   msgs.scrollTop = msgs.scrollHeight;
 }
@@ -339,42 +357,53 @@ async function send(text) {
   if (!msg) return;
   inp.value = ''; inp.style.height = 'auto';
   busy = true;
+  document.getElementById('send-btn').disabled = true;
 
   addUserMsg(msg);
   showTyping();
-  history.push({ role: 'user', content: msg });
+
+  history.push({ role: 'user', parts: [{ text: msg }] });
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch(url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: SYSTEM,
-        messages: history
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: history,
+        generationConfig: { maxOutputTokens: 400, temperature: 0.7 }
       })
     });
+
     const data = await res.json();
-    if (data.error) throw new Error(data.error.message);
-    const reply = data.content?.[0]?.text || 'Sorry, I could not get a response.';
-    history.push({ role: 'assistant', content: reply });
+
+    if (data.error) throw new Error(data.error.message || 'Gemini error');
+
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text
+      || 'Sorry, I could not get a response.';
+
+    history.push({ role: 'model', parts: [{ text: reply }] });
     removeTyping();
     addBotMsg(reply);
-  } catch(e) {
+
+  } catch (err) {
     removeTyping();
-    if (e.message?.includes('auth') || e.message?.includes('API key')) {
-      addBotMsg('❌ Invalid API key. Click 🔑 in the header to update your key.');
+    const msg = (err.message || '').toLowerCase();
+    if (msg.includes('api key') || msg.includes('invalid') || msg.includes('api_key')) {
+      addBotMsg('❌ API key is invalid or expired. Click 🔑 Key in the header to update it.');
+    } else if (msg.includes('quota') || msg.includes('rate')) {
+      addBotMsg('⚠️ Daily quota reached (1,500 free requests/day on Gemini). Try again tomorrow!');
     } else {
       addBotMsg('Oops! Something went wrong. Please try again. 🙏');
     }
+    history.pop(); /* remove the failed user message so history stays consistent */
+    console.error(err);
   }
+
   busy = false;
+  document.getElementById('send-btn').disabled = false;
 }
 
 function sendChip(text) {
